@@ -2,7 +2,7 @@
 description: Rocket Lockett, a Paper Minecraft server built as one pinned image, with its AI chat plugin and status site.
 ---
 
-# Minecraft
+# minecraft
 
 This repository holds my Minecraft servers and everything that goes with them: the Rocket Lockett server, a chat plugin that answers players' questions, and [mc.vasumenon.com](https://mc.vasumenon.com), which shows whether the servers are up. The servers run on flatboy, an old ThinkPad at home.
 
