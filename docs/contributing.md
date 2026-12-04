@@ -4,7 +4,7 @@
 
 `main` is protected. Every change goes through a pull request and needs the owner's approval as code owner.
 
-Pull requests are squashed into one commit on `main`, titled with the pull request's title. That title must be a [conventional commit](https://www.conventionalcommits.org), because releases are made from these titles (see below). The `pr-title` check enforces it.
+Pull requests (which start from [a template](../.github/pull_request_template.md) with these rules) are squashed into one commit on `main`, titled with the pull request's title. That title must be a [conventional commit](https://www.conventionalcommits.org), because releases are made from these titles (see below). The `pr-title` check enforces it.
 
 | Title | Means | Release |
 | --- | --- | --- |
