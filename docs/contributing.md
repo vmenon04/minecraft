@@ -39,7 +39,7 @@ Merging a release pull request tags `main` and creates the GitHub Release, then 
 | `rocket-lockett-vX.Y.Z` | `ghcr.io/vmenon04/rocket-lockett:X.Y.Z` |
 | `mc-site-vX.Y.Z` | `ghcr.io/vmenon04/mc-site:X.Y.Z` |
 
-The publishing jobs run only for a release and only after the checks pass. Building and testing never have permission to write. Only admins and release-please can create or move release tags.
+The publishing jobs run only for a release and only after the checks pass. Building and testing never have permission to write. Once made, a release tag can't be moved or deleted (except by an admin).
 
 The server image builds AIBot from source, but release-please assigns each commit to a part by the folder it touches. A change only under `aibot/` releases AIBot, not the server image. To ship it in the server, include a change under `servers/rocket-lockett/` too, or add a `Release-As: X.Y.Z` line to the end of a later commit's message that touches it.
 
