@@ -1,16 +1,21 @@
-# AIBot: built and checked on every change to aibot/. A tag aibot-vX.Y.Z (matching the pom's
-# version) also publishes AIBot-X.Y.Z.jar as a GitHub Release.
+# AIBot: built and checked on every change to aibot/. Its release (aibot-vX.Y.Z, made by
+# release-please, which also sets the pom's version) gets AIBot-X.Y.Z.jar attached.
 name: aibot
 
 on:
   push:
     branches: [main]
     paths: [aibot/**, .github/workflows/aibot.yml]
-    tags: [aibot-v*]
   # Also by hand (Actions tab), e.g. to check a build without a change.
   workflow_dispatch:
   pull_request:
     paths: [aibot/**, .github/workflows/aibot.yml]
+  # From release-please, with the release it just created, to publish it.
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -36,14 +41,13 @@ jobs:
 
   release:
     needs: build
-    if: startsWith(github.ref, 'refs/tags/aibot-v')
+    if: inputs.tag
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      TAG: ${{ inputs.tag }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0 # the earlier tags, for the release notes
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: aibot
@@ -51,11 +55,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=${GITHUB_REF_NAME#aibot-v}
+          version=${TAG#aibot-v}
           if [ ! -f "AIBot-$version.jar" ]; then
-            echo "::error::$GITHUB_REF_NAME doesn't match aibot/pom.xml's version (built: $(ls AIBot-*.jar))"
+            echo "::error::$TAG doesn't match aibot/pom.xml's version (built: $(ls AIBot-*.jar))"
             exit 1
           fi
-          prev=$(git tag --list 'aibot-v*' --sort=-v:refname | grep -vxF "$GITHUB_REF_NAME" | head -n 1)
-          gh release create "$GITHUB_REF_NAME" "AIBot-$version.jar" --title "AIBot $version" \
-            --notes "AIBot $version for Paper." --generate-notes ${prev:+--notes-start-tag "$prev"} --latest=false
+          gh release upload "$TAG" "AIBot-$version.jar" --repo "$GITHUB_REPOSITORY"

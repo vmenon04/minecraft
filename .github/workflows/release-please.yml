@@ -1,0 +1,61 @@
+# Releases. release-please keeps a pull request open for each part with changes since its last
+# release, built from the conventional-commit titles (feat:, fix:, ...) of the merged pull
+# requests. Merging that pull request tags the part (aibot-vX.Y.Z, rocket-lockett-vX.Y.Z,
+# mc-site-vX.Y.Z), creates its GitHub Release, and then publishes it below.
+#
+# Publishing is called from here rather than started by the tag: a tag made with the workflow's
+# own token starts no other workflow.
+name: release-please
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release-please
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write # labels on the release pull requests
+      pull-requests: write
+    outputs:
+      aibot: ${{ steps.release.outputs['aibot--release_created'] && steps.release.outputs['aibot--tag_name'] || '' }}
+      rocket-lockett: ${{ steps.release.outputs['servers/rocket-lockett--release_created'] && steps.release.outputs['servers/rocket-lockett--tag_name'] || '' }}
+      mc-site: ${{ steps.release.outputs['mc-site--release_created'] && steps.release.outputs['mc-site--tag_name'] || '' }}
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        id: release
+
+  aibot:
+    needs: release-please
+    if: needs.release-please.outputs.aibot != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/aibot.yml
+    with:
+      tag: ${{ needs.release-please.outputs.aibot }}
+
+  rocket-lockett:
+    needs: release-please
+    if: needs.release-please.outputs.rocket-lockett != ''
+    permissions:
+      contents: write
+      packages: write
+    uses: ./.github/workflows/rocket-lockett.yml
+    with:
+      tag: ${{ needs.release-please.outputs.rocket-lockett }}
+
+  mc-site:
+    needs: release-please
+    if: needs.release-please.outputs.mc-site != ''
+    permissions:
+      contents: write
+      packages: write
+    uses: ./.github/workflows/mc-site.yml
+    with:
+      tag: ${{ needs.release-please.outputs.mc-site }}

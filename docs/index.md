@@ -22,7 +22,7 @@ The whole server is one container image, built from this repository:
 
 1. **Everything is pinned.** The image fixes the Paper version and build, and every plugin jar by its download address and SHA-256 checksum. Nothing on the server changes unless a file in this repository does.
 2. **Every change is tested.** On each change, CI builds the image, starts it with a fresh world, and fails unless Paper and every plugin load and the map answers.
-3. **Releases are tags.** A tag such as `rocket-lockett-v1.2.0` publishes the image to GitHub's container registry. Which version runs on flatboy is decided in a separate, private deployment repository, which only names the version.
+3. **Releases are tags.** release-please proposes each release as a pull request; merging it makes a tag such as `rocket-lockett-v1.2.0`, which publishes the image to GitHub's container registry. Which version runs on flatboy is decided in a separate, private deployment repository, which only names the version.
 4. **The world is never in the image.** Worlds, player data and plugin data live in the server's data folder on flatboy, so replacing the image never touches them. At each start the image's plugins replace the ones on the server, so the server runs exactly the image's set of plugins.
 
 The same pattern covers the site: `mc-site` is its own image with its own release tags, and AIBot is released as a jar and also built into the server image from source.

@@ -36,7 +36,7 @@ Worlds and player data live in the server's data folder and are never part of th
 
 1. Change the plugin's URL and its checksum in the Dockerfile. Get the checksum with `shasum -a 256 <jar>`.
 2. Open a pull request. CI builds the image and starts it with a fresh world. It fails unless the server finishes starting, AIBot, Essentials, BlueMap and Simple Voice Chat each report "Enabling", no plugin fails to load, and BlueMap's web server answers.
-3. After merging, tag a release (see [contributing and releases](contributing.md)).
+3. Title the pull request `fix(rocket-lockett): ...`. After merging, merge the release pull request that release-please opens (see [contributing and releases](contributing.md)).
 
 Renovate keeps the base images and GitHub Actions current, but it can't follow the plugin download addresses. When updating Paper, check each plugin's page for a build that supports the new version.
 
