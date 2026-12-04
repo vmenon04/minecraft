@@ -40,4 +40,4 @@ and shows the `answer` field of the JSON reply.
 mvn -B -f aibot/pom.xml package   # aibot/target/AIBot-X.Y.Z.jar
 ```
 
-The jar bundles its one dependency (`org.json`), relocated so it can't clash with another plugin's copy. A tag `aibot-vX.Y.Z` that matches the version in `pom.xml` publishes the jar as a GitHub Release. The [server image](rocket-lockett.md) doesn't use the released jar: it builds AIBot from source at the same commit.
+The jar bundles its one dependency (`org.json`), relocated so it can't clash with another plugin's copy. Its release (tag `aibot-vX.Y.Z`, made by release-please, which also sets the version in `pom.xml`) gets the jar attached. The [server image](rocket-lockett.md) doesn't use the released jar: it builds AIBot from source at the same commit.

@@ -1,6 +1,7 @@
 # minecraft
 
-My Minecraft servers and what goes with them. Each folder builds and releases on its own tag;
+My Minecraft servers and what goes with them. Each folder builds and releases on its own tag,
+made by release-please from conventional-commit titles (see [contributing](docs/contributing.md));
 [vmenon04/homelab](https://github.com/vmenon04/homelab) decides which versions run where.
 
 | Folder | What it is | Release (tag) |
@@ -20,7 +21,7 @@ jars there, so the running set of plugins is exactly the image's. Worlds, player
 plugin data live in the server's data folder, never in the image.
 
 To change a plugin: update its URL and checksum (`shasum -a 256 <jar>`), let CI start the server
-with it, then tag a release. CI starts every server image with a fresh world and fails unless
+with it, then merge the release pull request. CI starts every server image with a fresh world and fails unless
 Paper and each plugin load.
 
 Renovate keeps the base images, Maven and Python dependencies and Actions current. It can't

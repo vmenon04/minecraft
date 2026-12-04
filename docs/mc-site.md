@@ -49,4 +49,4 @@ docker run --rm -p 8000:8000 -e MC_HOST=<server host> mc-site
 
 `MC_HOST` is where the servers listen, `127.0.0.1` by default. The list of servers and their ports is in `SERVERS` at the top of `app/app.py`. The tests check that every server is listed, that addresses are never published, the cache time, the security headers, and that `/map/` is left to the proxy.
 
-A tag `mc-site-vX.Y.Z` publishes the image to `ghcr.io/vmenon04/mc-site`.
+Its release (tag `mc-site-vX.Y.Z`, made by release-please) publishes the image to `ghcr.io/vmenon04/mc-site`.

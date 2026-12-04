@@ -1,4 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>vmenon04/renovate"]
+  "extends": ["github>vmenon04/renovate"],
+  "description": "Titles are conventional commits, which release-please reads. An update to what a part ships is a fix, so merging it leads to a release; an update to the workflows is not.",
+  "semanticCommits": "enabled",
+  "semanticCommitType": "fix",
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions"],
+      "semanticCommitType": "ci"
+    }
+  ]
 }
