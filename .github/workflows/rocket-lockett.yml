@@ -33,7 +33,8 @@ jobs:
         run: docker build -f servers/rocket-lockett/Dockerfile -t "$IMAGE:test" .
       - name: It starts, with every plugin
         run: |
-          docker run -d --name mc -p 8100:8100 -e EULA=TRUE -e ONLINE_MODE=FALSE \
+          docker run -d --name mc -p 8100:8100 -p 19132:19132/tcp -p 19132:19132/udp \
+            -e EULA=TRUE -e ONLINE_MODE=FALSE \
             -e MAX_MEMORY=2G "$IMAGE:test"
           for i in $(seq 1 120); do
             docker logs mc 2>&1 | grep -q 'Done (' && break
@@ -47,7 +48,7 @@ jobs:
           echo "::endgroup::"
           docker logs mc 2>&1 | tail -n 40
           docker logs mc 2>&1 | grep -q 'Done (' || { echo "::error::the server didn't start"; exit 1; }
-          for plugin in AIBot Essentials BlueMap voicechat; do
+          for plugin in AIBot Essentials BlueMap voicechat Geyser-Spigot floodgate; do
             docker logs mc 2>&1 | grep -q "Enabling $plugin" || { echo "::error::$plugin didn't load"; exit 1; }
           done
           if docker logs mc 2>&1 | grep -E 'Could not load|Error occurred while enabling'; then
@@ -55,6 +56,14 @@ jobs:
           fi
           for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8100/ && break; sleep 2; done
           curl -sf -o /dev/null http://127.0.0.1:8100/ || { echo "::error::BlueMap's web server didn't answer"; exit 1; }
+          docker logs mc 2>&1 | grep -q 'Built-in signaling started on' || { echo "::error::Geyser's signaling didn't start"; exit 1; }
+          docker logs mc 2>&1 | grep -q '\[Geyser-Spigot\] Done (' || { echo "::error::Geyser didn't finish starting"; exit 1; }
+          # Geyser reads its settings from the environment but doesn't always log that it did, so
+          # check that the setting reaches the server's processes.
+          docker exec mc sh -c 'cat /proc/[0-9]*/environ 2>/dev/null' | tr '\0' '\n' \
+            | grep -qx 'GEYSER_JAVA_AUTH_TYPE=floodgate' || { echo "::error::GEYSER_JAVA_AUTH_TYPE isn't set on the server"; exit 1; }
+          # Built-in signaling, which Bedrock players reach first, listens on TCP 19132.
+          timeout 5 bash -c '</dev/tcp/127.0.0.1/19132' || { echo "::error::nothing listens on TCP 19132"; exit 1; }
 
   # Only a release gets to publish, and only after the image above has passed. It rebuilds
   # from the same commit: every input is pinned, so the result is the image that was checked.
