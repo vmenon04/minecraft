@@ -29,7 +29,10 @@ ENV TYPE=PAPER \
     REMOVE_OLD_MODS_DEPTH=1 \
     # The server keeps its own bukkit.yml, spigot.yml and Paper configs: never fill missing
     # ones in from the image's default-config download.
-    SKIP_DOWNLOAD_DEFAULTS=true
+    SKIP_DOWNLOAD_DEFAULTS=true \
+    # Geyser reads GEYSER_<option path> over its config.yml. Bedrock players sign in through
+    # Floodgate (with their Microsoft account), not with a Java account.
+    GEYSER_JAVA_AUTH_TYPE=floodgate
 
 # Made first and readable by all: ADD --chmod would otherwise give the folder it creates the
 # jars' 644, and the server (not root) couldn't open it.
@@ -45,6 +48,15 @@ ADD --chmod=644 --checksum=sha256:f39f2e840873aa08e0ccec733fdc824ed4c3b9282e027f
 # does (support landed on 2026-09-15), pinned by build number and checksum.
 ADD --chmod=644 --checksum=sha256:5b8a1feb7c40a45d81e516bd077a7272d833c76cf829098743211999abd95929 \
     https://ci.ender.zone/job/EssentialsX/1833/artifact/jars/EssentialsX-2.22.1-dev+28-f8724e2.jar /plugins/EssentialsX-2.22.1-dev+28.jar
+# Geyser 2.12.1 build 1321: lets Bedrock players (phones, tablets, Windows) join. Listens on
+# 19132, TCP (signaling) and UDP (game traffic). Its settings are the ENV above.
+ADD --chmod=644 --checksum=sha256:9d8ac8dee2bbf20b4d49a0d469df590f8bad1c9e36e1c0bc29c2c01dd4bb8fe9 \
+    https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1321/downloads/spigot /plugins/Geyser-Spigot.jar
+# Floodgate 2.2.5 build 141 (the first for 26.3): Bedrock players sign in with their Microsoft
+# account, under their Xbox name with a "." in front. It makes its key.pem on first start, in
+# the server's data, never in the image.
+ADD --chmod=644 --checksum=sha256:21570aff9ce17d6983928e8552777760e1ede5050026b04c686b0ae112e6fd7e \
+    https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/141/downloads/spigot /plugins/floodgate-spigot.jar
 COPY --from=aibot /AIBot.jar /plugins/AIBot.jar
 # Plugin settings kept here (BlueMap's), synced into /data/plugins at each start.
 COPY servers/rocket-lockett/plugins/ /plugins/
