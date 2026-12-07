@@ -56,9 +56,12 @@ jobs:
           fi
           for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8100/ && break; sleep 2; done
           curl -sf -o /dev/null http://127.0.0.1:8100/ || { echo "::error::BlueMap's web server didn't answer"; exit 1; }
-          docker logs mc 2>&1 | grep -q 'Started Geyser on' || { echo "::error::Geyser didn't start"; exit 1; }
-          docker logs mc 2>&1 | grep -q 'set from environment variable GEYSER_JAVA_AUTH_TYPE' \
-            || { echo "::error::Geyser didn't take auth-type from GEYSER_JAVA_AUTH_TYPE"; exit 1; }
+          docker logs mc 2>&1 | grep -q 'Built-in signaling started on' || { echo "::error::Geyser's signaling didn't start"; exit 1; }
+          docker logs mc 2>&1 | grep -q '\[Geyser-Spigot\] Done (' || { echo "::error::Geyser didn't finish starting"; exit 1; }
+          # Geyser reads its settings from the environment but doesn't always log that it did, so
+          # check that the setting reaches the server's processes.
+          docker exec mc sh -c 'cat /proc/[0-9]*/environ 2>/dev/null' | tr '\0' '\n' \
+            | grep -qx 'GEYSER_JAVA_AUTH_TYPE=floodgate' || { echo "::error::GEYSER_JAVA_AUTH_TYPE isn't set on the server"; exit 1; }
           # Built-in signaling, which Bedrock players reach first, listens on TCP 19132.
           timeout 5 bash -c '</dev/tcp/127.0.0.1/19132' || { echo "::error::nothing listens on TCP 19132"; exit 1; }
 

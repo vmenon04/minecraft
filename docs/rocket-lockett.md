@@ -45,7 +45,7 @@ Worlds and player data live in the server's data folder and are never part of th
 ## Changing a plugin or Paper
 
 1. Change the plugin's URL and its checksum in the Dockerfile. Get the checksum with `shasum -a 256 <jar>`.
-2. Open a pull request. CI builds the image and starts it with a fresh world. It fails unless the server finishes starting, AIBot, Essentials, BlueMap, Simple Voice Chat, Geyser and Floodgate each report "Enabling", no plugin fails to load, BlueMap's web server answers, Geyser starts with its auth type from the environment, and something listens on TCP 19132.
+2. Open a pull request. CI builds the image and starts it with a fresh world. It fails unless the server finishes starting, AIBot, Essentials, BlueMap, Simple Voice Chat, Geyser and Floodgate each report "Enabling", no plugin fails to load, BlueMap's web server answers, Geyser's signaling starts, `GEYSER_JAVA_AUTH_TYPE` reaches the server, and something listens on TCP 19132.
 3. Title the pull request `fix(rocket-lockett): ...`. After merging, merge the release pull request that release-please opens (see [contributing and releases](contributing.md)).
 
 Renovate keeps the base images and GitHub Actions current, but it can't follow the plugin download addresses. When updating Paper, check each plugin's page for a build that supports the new version.
