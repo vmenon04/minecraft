@@ -28,8 +28,12 @@
 <p>Welcome to my home page! This laptop retired from laptop life to host
 Minecraft servers for my friends. Pull up a chair and stay a while.</p>
 
-<p><b>Server address:</b> <tt id="addr">{{ join }}</tt>
-  <button type="button" id="copy">Copy</button></p>
+<p><b>Java Edition:</b> <tt id="addr">{{ join }}</tt>
+  <button type="button" class="copy" data-copy="addr">Copy</button><br>
+<b>Bedrock Edition:</b> <tt id="bedrock">{{ bedrock }}</tt>, port <tt>{{ bedrock_port }}</tt>
+  <button type="button" class="copy" data-copy="bedrock">Copy</button></p>
+
+<p><font size="2">The server is whitelisted: ask me to add you.</font></p>
 
 <h3>Server Status</h3>
 
@@ -118,11 +122,12 @@ C:\FLATBOY&gt; </span><span id="cur">_</span></pre>
       .catch(function () {});
   }
 
-  document.getElementById("copy").addEventListener("click", function () {
-    var b = this;
-    navigator.clipboard.writeText(document.getElementById("addr").textContent)
-      .then(function () { b.textContent = "Copied!"; }, function () { b.textContent = "Select & copy"; });
-    setTimeout(function () { b.textContent = "Copy"; }, 1500);
+  document.querySelectorAll("button.copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent)
+        .then(function () { b.textContent = "Copied!"; }, function () { b.textContent = "Select & copy"; });
+      setTimeout(function () { b.textContent = "Copy"; }, 1500);
+    });
   });
 
   var on = true;

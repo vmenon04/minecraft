@@ -13,6 +13,10 @@ from flask import Flask, jsonify, render_template
 app = Flask(__name__)
 
 JOIN_ADDRESS = "mc.vasumenon.com"
+# Bedrock players can't use mc.vasumenon.com: it goes through the tunnel, and Bedrock ignores
+# the SRV record that sends Java players home. This name points home directly.
+BEDROCK_ADDRESS = "bedrock.vasumenon.com"
+BEDROCK_PORT = 19132
 # Where the servers listen: flatboy itself, which a container reaches through MC_HOST.
 MC_HOST = os.environ.get("MC_HOST", "127.0.0.1")
 SERVERS = [
@@ -176,7 +180,8 @@ def status():
 
 @app.route("/")
 def index():
-    return render_template("index.html", s=status(), join=JOIN_ADDRESS)
+    return render_template("index.html", s=status(), join=JOIN_ADDRESS,
+                           bedrock=BEDROCK_ADDRESS, bedrock_port=BEDROCK_PORT)
 
 
 @app.route("/api/status")
