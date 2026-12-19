@@ -10,9 +10,10 @@ The rest of the documentation covers each part: [getting started](../README.md),
 
 ## Playing on Rocket Lockett
 
-- **Address:** `mc.vasumenon.com`, Minecraft Java Edition 26.3.
+- **Address:** Java Edition 26.3 at `mc.vasumenon.com`. Bedrock Edition at `bedrock.vasumenon.com`, port 19132. Bedrock players appear with a `.` before their name.
+- **Whitelist:** only listed players can join. Ask me to add you.
 - **Map:** a live 3D map of the world at [mc.vasumenon.com/map](https://mc.vasumenon.com/map/), drawn by BlueMap.
-- **Voice chat:** proximity voice chat through Simple Voice Chat. It is optional: install the Simple Voice Chat mod in your own game to hear and talk to players near you.
+- **Voice chat (Java only):** proximity voice chat through Simple Voice Chat. It is optional: install the Simple Voice Chat mod in your own game to hear and talk to players near you.
 - **Ask a question:** type `/ai <question>` in chat, such as `/ai how do I find ancient debris`. The answer comes back in chat once the answering service replies.
 - **Everyday commands:** EssentialsX provides the usual server commands.
 
