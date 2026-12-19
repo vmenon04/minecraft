@@ -10,6 +10,8 @@
 | [BlueMap](https://bluemap.bluecolored.de) | 5.29 | Renders the world as a 3D web map, served on port 8100 and shown at [mc.vasumenon.com/map](https://mc.vasumenon.com/map/). |
 | [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) | 2.6.25 | Proximity voice chat, on UDP port 24454. Players need the matching client mod. |
 | [EssentialsX](https://essentialsx.net) | 2.22.1 development build 1833 | The standard server commands. No stable release supported Minecraft 26.3 yet, so this is a development build that does, pinned by build number and checksum. |
+| [Geyser](https://geysermc.org) | 2.12.1, build 1321 | Lets Bedrock players (phones, tablets, Windows) join, on port 19132: TCP for signaling, UDP for the game. Simple Voice Chat doesn't work for them. |
+| [Floodgate](https://geysermc.org/wiki/floodgate/) | 2.2.5, build 141 | Lets Bedrock players sign in with their Microsoft account instead of a Java one. Their names start with a `.`. |
 | [AIBot](aibot.md) | from this repository | `/ai` in chat. Built from `aibot/` at the same commit as the image. |
 
 Each downloaded jar is added with `ADD --checksum=sha256:...`, so the build fails if a file ever changes at its source.
@@ -20,6 +22,14 @@ Plugin settings in `servers/rocket-lockett/plugins/` are copied in with the jars
 
 - `accept-download: true` lets BlueMap download Minecraft's textures from Mojang to draw the map, which means accepting [Mojang's terms](https://www.minecraft.net/en-us/eula) for that download.
 - `render-thread-count: 1`, following BlueMap's guidance for machines with 4 cores or fewer, since the server needs most of one. The first full render is slow; later ones only redraw what changed.
+
+Geyser takes its settings from `GEYSER_*` environment variables, which override its `config.yml` (the variable is the option's path in capitals, with `_` for `.` and `-`). The image sets `GEYSER_JAVA_AUTH_TYPE=floodgate`; everything else is Geyser's default:
+
+- Bedrock players connect over NetherNet, Bedrock's newer connection method. Geyser's built-in signaling, which players reach first, runs on TCP 19132, and game traffic uses UDP 19132. Publish and forward both.
+- Geyser tells players to connect to this machine's own addresses plus the public address it finds over STUN, so nothing names the host.
+- Signaling is plain HTTP, so the first time players join they may be asked whether to trust the server.
+
+Floodgate writes `key.pem` into `plugins/floodgate/` on first start. It stays in the server's data and is never part of the image; if Geyser ever runs on another machine, that machine needs the same key.
 
 The server keeps its own `bukkit.yml`, `spigot.yml` and Paper configs: `SKIP_DOWNLOAD_DEFAULTS=true` stops the image from filling in missing ones.
 
@@ -35,7 +45,7 @@ Worlds and player data live in the server's data folder and are never part of th
 ## Changing a plugin or Paper
 
 1. Change the plugin's URL and its checksum in the Dockerfile. Get the checksum with `shasum -a 256 <jar>`.
-2. Open a pull request. CI builds the image and starts it with a fresh world. It fails unless the server finishes starting, AIBot, Essentials, BlueMap and Simple Voice Chat each report "Enabling", no plugin fails to load, and BlueMap's web server answers.
+2. Open a pull request. CI builds the image and starts it with a fresh world. It fails unless the server finishes starting, AIBot, Essentials, BlueMap, Simple Voice Chat, Geyser and Floodgate each report "Enabling", no plugin fails to load, BlueMap's web server answers, Geyser's signaling starts, `GEYSER_JAVA_AUTH_TYPE` reaches the server, and something listens on TCP 19132.
 3. Title the pull request `fix(rocket-lockett): ...`. After merging, merge the release pull request that release-please opens (see [contributing and releases](contributing.md)).
 
 Renovate keeps the base images and GitHub Actions current, but it can't follow the plugin download addresses. When updating Paper, check each plugin's page for a build that supports the new version.
@@ -46,7 +56,8 @@ From the repository root:
 
 ```sh
 docker build -f servers/rocket-lockett/Dockerfile -t rocket-lockett .
-docker run --rm -p 25565:25565 -p 8100:8100 -e EULA=TRUE rocket-lockett
+docker run --rm -p 25565:25565 -p 8100:8100 -p 19132:19132/tcp -p 19132:19132/udp \
+  -e EULA=TRUE rocket-lockett
 ```
 
 Setting `EULA=TRUE` accepts the [Minecraft EULA](https://www.minecraft.net/en-us/eula). Add a volume on `/data` to keep the world between runs.
