@@ -1,6 +1,8 @@
 # Pull request titles become the commit messages on main (every merge is a squash), and
 # release-please reads those to decide each part's next version and its release notes. So a
 # title must be a conventional commit: "fix(mc-site): ...", "feat(aibot): ...", "docs: ...".
+# Release-please titles its own release pull requests "chore(main): release ...", hence the
+# main scope.
 #
 # A plain pull_request trigger: on a fork's pull request the token can only read, which is all
 # this needs. (GitHub blocks pull_request_target on public repositories by default.)
@@ -37,4 +39,5 @@ jobs:
             rocket-lockett
             mc-site
             deps
+            main
           requireScope: false
