@@ -47,6 +47,12 @@ def test_home_page_renders(client):
     assert b"Rocket Lockett" in r.data
 
 
+def test_home_page_gives_both_addresses(client):
+    r = client.get("/")
+    assert b"mc.vasumenon.com" in r.data
+    assert b"bedrock.vasumenon.com" in r.data and b"19132" in r.data
+
+
 def test_pages_carry_the_strict_policy(client):
     csp = client.get("/").headers["Content-Security-Policy"]
     assert "default-src 'self'" in csp
