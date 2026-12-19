@@ -42,6 +42,14 @@ At each start, the base image syncs the image's `/plugins` folder into the serve
 
 Worlds and player data live in the server's data folder and are never part of the image.
 
+## Adding players to the whitelist
+
+Run these in the server console (`ssh -t flatboy 'sudo docker exec -it minecraft rcon-cli'`).
+
+- **Java players:** `whitelist add <name>`.
+- **Bedrock players:** `fwhitelist add <gamertag>`. Floodgate looks up the player's Xbox ID (XUID) through GeyserMC's service. If that answers "Unable to find user in our cache", get the player's XUID in hex (sites that look up an Xbox gamertag show it) and add their Floodgate UUID instead: `00000000-0000-0000-`, then the XUID's first 4 hex digits, `-`, and the other 12. For example, XUID `0009ABCDEF012345` is `fwhitelist add 00000000-0000-0000-0009-abcdef012345`. The player shows as "unknown" in `whitelist list` until they join, which doesn't matter: the server checks the UUID.
+- A Java player and their own Bedrock account are two separate players, each with their own whitelist entry, inventory and position.
+
 ## Changing a plugin or Paper
 
 1. Change the plugin's URL and its checksum in the Dockerfile. Get the checksum with `shasum -a 256 <jar>`.
