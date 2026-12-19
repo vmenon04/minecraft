@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/vmenon04/minecraft/compare/mc-site-v1.0.2...mc-site-v1.1.0) (2026-12-19)
+
+
+### Features
+
+* **mc-site:** show the Bedrock address ([#18](https://github.com/vmenon04/minecraft/issues/18)) ([f6f9448](https://github.com/vmenon04/minecraft/commit/f6f9448a183e1dfd445d5a44c889cca3260d3d63)), closes [#4](https://github.com/vmenon04/minecraft/issues/4)
+
 ## [1.0.2](https://github.com/vmenon04/minecraft/compare/mc-site-v1.0.1...mc-site-v1.0.2) (2026-12-04)
 
 
