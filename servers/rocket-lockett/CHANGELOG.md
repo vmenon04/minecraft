@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/vmenon04/minecraft/compare/rocket-lockett-v1.1.0...rocket-lockett-v1.1.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **rocket-lockett:** update Geyser to 2.12.2 for Bedrock 26.70 and 26.71 ([#16](https://github.com/vmenon04/minecraft/issues/16)) ([0f320a2](https://github.com/vmenon04/minecraft/commit/0f320a2db9083e088ec69d5e85641ea03b297cca)), closes [#4](https://github.com/vmenon04/minecraft/issues/4)
+
 ## [1.1.0](https://github.com/vmenon04/minecraft/compare/rocket-lockett-v1.0.0...rocket-lockett-v1.1.0) (2026-12-19)
 
 
