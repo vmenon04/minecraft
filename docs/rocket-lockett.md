@@ -10,7 +10,7 @@
 | [BlueMap](https://bluemap.bluecolored.de) | 5.29 | Renders the world as a 3D web map, served on port 8100 and shown at [mc.vasumenon.com/map](https://mc.vasumenon.com/map/). |
 | [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) | 2.6.25 | Proximity voice chat, on UDP port 24454. Players need the matching client mod. |
 | [EssentialsX](https://essentialsx.net) | 2.22.1 development build 1833 | The standard server commands. No stable release supported Minecraft 26.3 yet, so this is a development build that does, pinned by build number and checksum. |
-| [Geyser](https://geysermc.org) | 2.12.1, build 1321 | Lets Bedrock players (phones, tablets, Windows) join, on port 19132: TCP for signaling, UDP for the game. Simple Voice Chat doesn't work for them. |
+| [Geyser](https://geysermc.org) | 2.12.2, build 1344 | Lets Bedrock players (phones, tablets, Windows) join, on port 19132: TCP for signaling, UDP for the game. Simple Voice Chat doesn't work for them. |
 | [Floodgate](https://geysermc.org/wiki/floodgate/) | 2.2.5, build 141 | Lets Bedrock players sign in with their Microsoft account instead of a Java one. Their names start with a `.`. |
 | [AIBot](aibot.md) | from this repository | `/ai` in chat. Built from `aibot/` at the same commit as the image. |
 
@@ -49,6 +49,8 @@ Worlds and player data live in the server's data folder and are never part of th
 3. Title the pull request `fix(rocket-lockett): ...`. After merging, merge the release pull request that release-please opens (see [contributing and releases](contributing.md)).
 
 Renovate keeps the base images and GitHub Actions current, but it can't follow the plugin download addresses. When updating Paper, check each plugin's page for a build that supports the new version.
+
+Geyser needs updating whenever Bedrock does: Bedrock clients update themselves, and a Geyser that doesn't know their version turns them away with "Outdated Geyser proxy!". Its builds are listed at [geysermc.org/download](https://geysermc.org/download); the API at `https://download.geysermc.org/v2/projects/geyser/versions/<version>/builds` gives each build's SHA-256.
 
 ## Building it yourself
 
