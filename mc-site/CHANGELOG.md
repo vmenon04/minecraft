@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/vmenon04/minecraft/compare/mc-site-v1.1.0...mc-site-v1.2.0) (2026-12-23)
+
+
+### Features
+
+* **mc-site:** add a status badge endpoint ([#21](https://github.com/vmenon04/minecraft/issues/21)) ([4edfe62](https://github.com/vmenon04/minecraft/commit/4edfe628ebb92eed8b95f19afd0d5fd661084157))
+
 ## [1.1.0](https://github.com/vmenon04/minecraft/compare/mc-site-v1.0.2...mc-site-v1.1.0) (2026-12-19)
 
 
