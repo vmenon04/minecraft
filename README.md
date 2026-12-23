@@ -1,38 +1,34 @@
 # minecraft
 
-My Minecraft servers and what goes with them. Each folder builds and releases on its own tag,
-made by release-please from conventional-commit titles (see [contributing](docs/contributing.md));
-[vmenon04/homelab](https://github.com/vmenon04/homelab) decides which versions run where.
+[![server status](https://img.shields.io/endpoint?url=https%3A%2F%2Fmc.vasumenon.com%2Fapi%2Fbadge)](https://mc.vasumenon.com)
 
-| Folder | What it is | Release (tag) |
-| --- | --- | --- |
-| [`aibot/`](aibot) | `/ai <question>`: a Paper plugin that answers players' questions in chat | `AIBot-X.Y.Z.jar` on GitHub Releases (`aibot-vX.Y.Z`) |
-| [`servers/rocket-lockett/`](servers/rocket-lockett) | The Rocket Lockett server: Paper and its plugins, pinned, as one image | `ghcr.io/vmenon04/rocket-lockett:X.Y.Z` (`rocket-lockett-vX.Y.Z`) |
-| [`mc-site/`](mc-site) | [mc.vasumenon.com](https://mc.vasumenon.com): the servers' status and flatboy's stats | `ghcr.io/vmenon04/mc-site:X.Y.Z` (`mc-site-vX.Y.Z`) |
+Rocket Lockett, my Paper server for Java and Bedrock players, with an in-game
+AI command and a live status page.
 
-The web map at [mc.vasumenon.com/map](https://mc.vasumenon.com/map/) is BlueMap's own, served by the server image on port 8100; homelab's nginx in front of mc-site sends `/map/` there.
+## Join
 
-## A server image
+- **Java:** `mc.vasumenon.com`
+- **Bedrock:** `bedrock.vasumenon.com`, port `19132`
 
-A server's Dockerfile starts from [itzg/minecraft-server](https://docker-minecraft-server.readthedocs.io)
-and pins Paper (`VERSION`, `PAPER_BUILD`) and every plugin jar by URL and SHA-256. At each
-start the image's `/plugins` is synced into the server's `plugins/` folder, after removing the
-jars there, so the running set of plugins is exactly the image's. Worlds, player data and
-plugin data live in the server's data folder, never in the image.
+The server is whitelisted, so ask me to add you. You can look around first on
+the [live map](https://mc.vasumenon.com/map/).
 
-To change a plugin: update its URL and checksum (`shasum -a 256 <jar>`), let CI start the server
-with it, then merge the release pull request. CI starts every server image with a fresh world and fails unless
-Paper and each plugin load.
+## What's here
 
-Renovate keeps the base images, Maven and Python dependencies and Actions current. It can't
-follow the plugin URLs; check those by hand when updating Paper.
+| Folder | What it is |
+| --- | --- |
+| [`servers/rocket-lockett/`](servers/rocket-lockett) | The server: Paper and its plugins as one Docker image |
+| [`aibot/`](aibot) | The plugin behind `/ai <question>` |
+| [`mc-site/`](mc-site) | [mc.vasumenon.com](https://mc.vasumenon.com), the status page |
 
-## Building
+## How it's built
 
-```sh
-mvn -B -f aibot/pom.xml package                                     # aibot/target/AIBot-X.Y.Z.jar
-docker build -f servers/rocket-lockett/Dockerfile -t rocket-lockett .
-docker build -t mc-site mc-site && (cd mc-site && python -m pytest tests)
-```
+Paper is pinned by version and build, and every downloaded plugin by version
+and checksum. AIBot is built from this repository at the same commit. CI
+starts the real server with a fresh world and fails if any plugin doesn't
+load. Worlds and player data never go in the image.
 
-MIT licensed (see LICENSE).
+[Server](docs/rocket-lockett.md) · [AIBot](docs/aibot.md) ·
+[Status site](docs/mc-site.md) · [Contributing](docs/contributing.md)
+
+[MIT](LICENSE)

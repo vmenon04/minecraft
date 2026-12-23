@@ -1,6 +1,6 @@
 FROM python:3.12.16-slim
 LABEL org.opencontainers.image.source=https://github.com/vmenon04/minecraft \
-      org.opencontainers.image.description="mc.vasumenon.com: server status and the BlueMap web map"
+      org.opencontainers.image.description="mc.vasumenon.com: Minecraft server status and the host machine's vital signs"
 
 WORKDIR /app
 COPY requirements.txt .
