@@ -191,6 +191,20 @@ def api_status():
     return resp
 
 
+@app.route("/api/badge")
+def api_badge():
+    """Rocket Lockett's status, in the format shields.io's endpoint badge reads."""
+    server = next(s for s in status()["servers"] if s["id"] == "rocket_lockett")
+    if server["online"]:
+        message = " · ".join(filter(None, ["online", server.get("version")]))
+        color = "brightgreen"
+    else:
+        message, color = "offline", "red"
+    resp = jsonify(schemaVersion=1, label="server", message=message, color=color)
+    resp.headers["Cache-Control"] = f"public, max-age={CACHE_SECONDS}"
+    return resp
+
+
 @app.after_request
 def security_headers(resp):
     resp.headers.setdefault("X-Content-Type-Options", "nosniff")

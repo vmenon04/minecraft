@@ -35,6 +35,18 @@ Results are cached for 30 seconds in the process, which is why the app runs a si
 
 The servers' internal addresses and ports are never included. A server that's down is just `"online": false`.
 
+`GET /api/badge` gives Rocket Lockett's status in the format [shields.io's endpoint badge](https://shields.io/badges/endpoint-badge) reads, from the same cached status:
+
+```json
+{ "schemaVersion": 1, "label": "server", "message": "online · Paper 26.3", "color": "brightgreen" }
+```
+
+The message is `online` followed by the server's version when it reports one, or `offline` in red when it doesn't answer. To show it as a badge:
+
+```markdown
+![server status](https://img.shields.io/endpoint?url=https%3A%2F%2Fmc.vasumenon.com%2Fapi%2Fbadge)
+```
+
 ## Security
 
 Every response carries a strict Content Security Policy (only the site's own scripts and styles, no framing, no forms), plus `nosniff` and a referrer policy. The container runs as an unprivileged user. The map at `/map/` isn't served by this app: a proxy in front of it sends those requests to BlueMap.
@@ -47,6 +59,6 @@ docker run --rm -p 8000:8000 -e MC_HOST=<server host> mc-site
 (cd mc-site && pip install -r requirements.txt -r requirements-dev.txt && python -m pytest tests)
 ```
 
-`MC_HOST` is where the servers listen, `127.0.0.1` by default. The list of servers and their ports is in `SERVERS` at the top of `app/app.py`. The tests check that every server is listed, that addresses are never published, the cache time, the security headers, and that `/map/` is left to the proxy.
+`MC_HOST` is where the servers listen, `127.0.0.1` by default. The list of servers and their ports is in `SERVERS` at the top of `app/app.py`. The tests check that every server is listed, that addresses are never published, the cache time, the badge, the security headers, and that `/map/` is left to the proxy.
 
 Its release (tag `mc-site-vX.Y.Z`, made by release-please) publishes the image to `ghcr.io/vmenon04/mc-site`.
