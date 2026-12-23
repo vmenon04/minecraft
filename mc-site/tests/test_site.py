@@ -41,6 +41,27 @@ def test_status_is_cached_for_the_stated_time(client):
     assert r.headers["Cache-Control"] == f"public, max-age={site.CACHE_SECONDS}"
 
 
+def test_badge_when_online(client):
+    r = client.get("/api/badge")
+    assert r.status_code == 200
+    assert r.get_json() == {"schemaVersion": 1, "label": "server",
+                            "message": "online · Paper 26.3", "color": "brightgreen"}
+    assert r.headers["Cache-Control"] == f"public, max-age={site.CACHE_SECONDS}"
+
+
+def test_badge_when_offline(client, monkeypatch):
+    monkeypatch.setattr(site, "ping", lambda host, port, timeout=2.0: {"online": False})
+    assert client.get("/api/badge").get_json() == {"schemaVersion": 1, "label": "server",
+                                                   "message": "offline", "color": "red"}
+
+
+def test_badge_without_a_version(client, monkeypatch):
+    monkeypatch.setattr(site, "ping", lambda host, port, timeout=2.0: {**ONLINE, "version": None})
+    body = client.get("/api/badge").get_json()
+    assert body["message"] == "online"
+    assert body["color"] == "brightgreen"
+
+
 def test_home_page_renders(client):
     r = client.get("/")
     assert r.status_code == 200
